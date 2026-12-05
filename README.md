@@ -246,8 +246,9 @@ are ordered by how well they match: an exact match ranks above a prefix, a prefi
 start of a word and that above any other substring, and matching both the label and the action
 or matching closer to the start ranks slightly higher.
 
-With `MultiContains` the word of the search that matches worst decides the tier, and the match
-quality is the average over all words.
+With `MultiContains`, an entry whose label is the whole search or starts with it is in the first
+tier and ranked like with `Contains`. Otherwise the word of the search that matches worst decides
+the tier, and the match quality is the average over all words.
 
 ---
 
