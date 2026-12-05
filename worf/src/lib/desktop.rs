@@ -455,8 +455,8 @@ pub fn spawn_fork(cmd: &str, working_dir: Option<&String>) -> Result<(), Error> 
 
 /// Focuses an open window belonging to the application started by `cmd`.
 /// A window matches when its class equals one of `window_classes`, the executable
-/// name of `cmd` or `label` (ignoring case). Talks to Hyprland directly, so this only works on Hyprland
-/// configured with Lua.
+/// name of `cmd` or `label` (ignoring case). Talks to Hyprland directly, so this
+/// only works on Hyprland configured with Lua.
 /// Returns `true` if a window was focused, `false` if none was found
 /// or Hyprland is not reachable.
 #[cfg(feature = "hyprland-focus-if-running")]
