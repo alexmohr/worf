@@ -137,7 +137,14 @@ fn search_score(
         }
         MatchMethod::MultiContains => {
             let terms: Vec<&str> = query.split(' ').filter(|t| !t.is_empty()).collect();
-            if terms.iter().all(|t| menu_item_search.contains(t)) {
+            if !terms.iter().all(|t| menu_item_search.contains(t)) {
+                (0.0, MatchTier::None, false)
+            } else if label.starts_with(query.trim()) {
+                // The whole search is the label or its prefix, so it is as good a
+                // match as with Contains and must not be split into words.
+                let (score, tier) = match_quality(query.trim(), label, action);
+                (score, tier, true)
+            } else {
                 let matches: Vec<(f64, MatchTier)> = terms
                     .iter()
                     .map(|t| match_quality(t, label, action))
@@ -153,8 +160,6 @@ fn search_score(
                     .min()
                     .unwrap_or_default();
                 (score, tier, true)
-            } else {
-                (0.0, MatchTier::None, false)
             }
         }
         MatchMethod::None => {
@@ -451,6 +456,24 @@ mod tests {
         // "game" is in the label of the first entry only, "steam" in both.
         let ranked = rank("steam game", MatchMethod::MultiContains, &items);
         assert_eq!(ranked, ["Steam Game", "Steam"]);
+    }
+
+    #[test]
+    fn multi_contains_whole_search_as_label_prefix_is_top_tier() {
+        let items = [
+            ("Open File in Thunar", "thunar-open %F", 5),
+            ("Thunar File Manager", "thunar %F", 0),
+        ];
+        let (_, tier, _) = search_score(
+            "thunar file",
+            "thunar file manager",
+            "thunar %f",
+            MatchMethod::MultiContains,
+            0.0,
+        );
+        assert_eq!(tier, MatchTier::LabelPrefix);
+        let ranked = rank("thunar file", MatchMethod::MultiContains, &items);
+        assert_eq!(ranked, ["Thunar File Manager", "Open File in Thunar"]);
     }
 
     #[test]
