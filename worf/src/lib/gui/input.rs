@@ -117,7 +117,7 @@ pub(super) fn handle_key_press<T: Clone + 'static + Send>(
                 let byte_idx = query
                     .char_indices()
                     .nth(pos as usize)
-                    .map_or_else(|| query.len(), |(i, _)| i);
+                    .map_or(query.len(), |(i, _)| i);
                 query.insert(byte_idx, c);
                 set_search_text(ui, meta, &query);
                 ui.search.set_position(pos + 1);
