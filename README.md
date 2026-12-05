@@ -228,6 +228,23 @@ The command line options have precedence over the configuration file.
 - **KeyDetectionType**: Code, Value
 - **Key**: See source for full list (A-Z, Num0-Num9, F1-F12, Escape, Enter, etc.)
 
+### Search ranking
+With `Contains` and `MultiContains`, an entry is shown when its label or its action (for
+drun the `Exec` line) contains the search. Shown entries are sorted into three tiers, which
+always keep this order:
+1. the label is the search or starts with it
+2. the label contains the search elsewhere
+3. only the action contains the search
+
+Within a tier, entries that were launched more often come first. Entries launched equally often
+are ordered by how well they match: an exact match ranks above a prefix, a prefix above the
+start of a word and that above any other substring, and matching both the label and the action
+or matching closer to the start ranks slightly higher.
+
+With `MultiContains`, an entry whose label is the whole search or starts with it is in the first
+tier and ranked like with `Contains`. Otherwise the word of the search that matches worst decides
+the tier, and the match quality is the average over all words.
+
 ---
 
 ### Default TOML Configuration

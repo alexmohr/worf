@@ -48,8 +48,8 @@ use keys::{
 };
 use label::{parse_label, truncate_markup};
 use rows::{ChildPosition, build_ui_from_menu_items, find_visible_child, select_visible_child};
+use search::{MatchTier, set_menu_visibility_for_search, sort_flow_box_childs};
 pub use search::{apply_sort, filtered_query};
-use search::{set_menu_visibility_for_search, sort_flow_box_childs};
 use window::{
     build_custom_key_view, build_main_box, calculate_dynamic_lines_window_height,
     create_background, get_monitor_geometry, load_css, window_show_resize,
@@ -175,6 +175,8 @@ pub struct MenuItem<T: Clone> {
 
     /// Score the item got in the current search
     search_sort_score: f64,
+    /// Where the current search matched, ranks above `search_sort_score`
+    search_tier: MatchTier,
     /// True if the item is visible
     visible: bool,
 }
@@ -238,6 +240,7 @@ impl<T: Clone> MenuItem<T> {
             data,
             //allow_submit,
             search_sort_score: 0.0,
+            search_tier: MatchTier::None,
             visible: true,
         }
     }
