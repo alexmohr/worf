@@ -230,14 +230,19 @@ The command line options have precedence over the configuration file.
 
 ### Search ranking
 With `Contains` and `MultiContains`, an entry is shown when its label or its action (for
-drun the `Exec` line) contains the search. Matches are ranked as follows:
-- a match in the label ranks above a match that is only in the action
-- within each, an exact match ranks above a prefix, a prefix above the start of a word and that
-  above any other substring
-- matching both the label and the action and matching closer to the start rank slightly higher
+drun the `Exec` line) contains the search. Shown entries are sorted into three tiers, which
+always keep this order:
+1. the label is the search or starts with it
+2. the label contains the search elsewhere
+3. only the action contains the search
 
-How often an entry was launched still ranks above how well it matches. With `MultiContains`
-the rank is the average over all words of the search.
+Within a tier, entries that were launched more often come first. Entries launched equally often
+are ordered by how well they match: an exact match ranks above a prefix, a prefix above the
+start of a word and that above any other substring, and matching both the label and the action
+or matching closer to the start ranks slightly higher.
+
+With `MultiContains` the word of the search that matches worst decides the tier, and the match
+quality is the average over all words.
 
 ---
 
