@@ -8,7 +8,6 @@ keywords = ["wayland", "gtk4", "wofi", "rofi", "application-launcher"]
 license = "GPL-3.0-or-later"
 repository = "https://github.com/alexmohr/worf"
 documentation = "https://alexmohr.github.io/worf"
-homepage = "https://github.com/alexmohr/worf"
 readme = "../README.md"
 
 [lints.clippy]
