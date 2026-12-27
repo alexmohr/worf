@@ -8,7 +8,6 @@ keywords = ["hyprland", "window-switcher", "wayland", "worf"]
 license = "GPL-3.0-or-later"
 repository = "https://github.com/alexmohr/worf"
 documentation = "https://alexmohr.github.io/worf"
-homepage = "https://github.com/alexmohr/worf"
 readme = "Readme.md"
 
 [dependencies]
